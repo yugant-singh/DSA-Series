@@ -1,21 +1,18 @@
 const prompt = require("prompt-sync")()
-let num = Number(prompt("enter the number"));
-
+const num = Number(prompt("Enter the number"))
+let isPrime = true
 if(num<=1){
-    console.log("Not Prime Number")
-}
-else{
-    
-let count = 0;
-for(let i =2; i<=num/2; i++){
-    if(num%i===0){
-        count++
-    }
-}
-
-if(count===0){
-    console.log("Prime Numbr")
-} else{
     console.log("Not Prime")
-}
+} else if(num==2){
+    console.log("Prime")
+} else if(num%2==0){
+    console.log("Not Prime")
+} else{
+    for(let i = 3; i<=Math.floor(Math.sqrt(num)); i+=2){
+        if(num%i==0){
+            isPrime = false
+            break
+        }
+    }
+    console.log(isPrime?"Prime":"Not Prime")
 }
